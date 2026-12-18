@@ -1,13 +1,12 @@
-=== Connect WooCommerce to ActiveCampaign by EqualServing ===
-Contributors: equalserving
-Donate link: https://equalserving.com/donate
+=== Connect WooCommerce to ActiveCampaign by Tadrik ===
+Contributors: tadrik
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: woocommerce, activecampaign
 Requires at least: 4.4
 Requires PHP: 5.3
 Tested up to: 6.8.2
-Stable tag: 2.1.11
+Stable tag: 2.1.12
 WC requires at least: 3.6
 WC tested up to: 10.1.2
 
@@ -20,7 +19,7 @@ Integrates WooCommerce with ActiveCampaign by adding customers to ActiveCampaign
 Easily tag your customers with product tags so that Automations can be triggered once the purchase is made.
 
 = Support =
-The EqualServing team does not always provide active support for the WooCommerce ActiveCampaign plugin on the WordPress.org forums. One-on-one email support is available at [EqualServing Help Desk](https://equalserving.com/support).
+Support is provided through the [plugin support forum](https://wordpress.org/support/plugin/es-woocommerce-activecampaign/). The Tadrik team looks at new topics there.
 
 = Opt-in On Checkout =
 If configured, add a checkbox on your WooCommerce Checkout page prompting your customers to subscribe to your newsletter or email updates.
@@ -33,7 +32,7 @@ If this field is blank, the option is ignored. If not blank, the contact will be
 
 = More Information About ActiveCampaign =
 Do you want to know more about ActiveCampaign?
-Go to The [ActiveCampaign Website](https://equalserving.com/likes/activecampaign.com).
+Go to The [ActiveCampaign Website](https://www.activecampaign.com).
 
 == Installation ==
 
@@ -53,10 +52,10 @@ Go to The [ActiveCampaign Website](https://equalserving.com/likes/activecampaign
 == Frequently Asked Questions ==
 
 = Where can I get support? =
-You'll find answers to many of your questions on [EqualServing Help Desk](https://equalserving.com/support).
+You'll find answers to many of your questions on [the plugin support forum](https://wordpress.org/support/plugin/es-woocommerce-activecampaign/).
 
 = Is ActiveCampaign Free? =
-No! ActiveCampaign does have a free trial account where you can test for yourself the robust application. [For more information about ActiveCampaign](https://equalserving.com/likes/activecampaign)
+No! ActiveCampaign does have a free trial account where you can test for yourself the robust application. [For more information about ActiveCampaign](https://www.activecampaign.com)
 
 == Screenshots ==
 
@@ -66,9 +65,14 @@ will display on the WooCommerce Checkout page.
 3. Test contact in ActiveCampaign shown with product tag assigined and subscribed to selected list.
 
 == Support ==
-The EqualServing team does not always provide active support for the WooCommerce ActiveCampaign plugin on the WordPress.org forums. One-on-one email support is available at [EqualServing Help Desk](https://equalserving.com/support).
+Support is provided through the [plugin support forum](https://wordpress.org/support/plugin/es-woocommerce-activecampaign/). The Tadrik team looks at new topics there.
 
 == Changelog ==
+
+= 2.1.12 =
+
+* New maintainer (Tadrik). The previous maintainer's branding, links and affiliate banners are removed from the plugin and this page.
+* Security: the ActiveCampaign API key is no longer written to the error log.
 
 = 2.1.11 =
 

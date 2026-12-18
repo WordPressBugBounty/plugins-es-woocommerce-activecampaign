@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  * @extends		WC_Integration
  * @version		2.1.10
  * @package		WooCommerce ActiveCampaign
- * @author 		EqualServing
+ * @author 		Tadrik
  */
 
 class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
@@ -50,7 +50,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 	public function __construct() {
 
 		$this->id					= 'activecampaign';
-		$this->method_title     	= __( 'ActiveCampaign Connection by EqualServing', 'es_wc_activecampaign' );
+		$this->method_title     	= __( 'ActiveCampaign Connection by Tadrik', 'es_wc_activecampaign' );
 		$this->method_description	= __( 'ActiveCampaign is a marketing automation service.', 'es_wc_activecampaign' );
 		$this->error_msg            = '';
 		$this->dependencies_found = 1;
@@ -941,7 +941,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 
 							$error_msg_object = $this->http_error_response($response);
 							// Email admin
-							$error_msg = sprintf( __( 'Unable to tag contact in ActiveCampaign: %s', 'es_wc_activecampaign' ), $error_msg_object->get_error_message() ) ."\n".wc_print_r($request, true) ;
+							$error_msg = sprintf( __( 'Unable to tag contact in ActiveCampaign: %s', 'es_wc_activecampaign' ), $error_msg_object->get_error_message() ) ."\n".$this->redact_url($request) ;
 							$this->log_this("error", $error_msg);
 
 							wp_mail( get_option('admin_email'), __( 'Tag contact failed (ActiveCampaign)', 'es_wc_activecampaign' ), ' ' . $error_msg );
@@ -952,7 +952,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 				} else {
 					$error_msg_object = $this->http_error_response($response);
 					// Email admin
-					$error_msg = sprintf( __( "Unable to add contact to list from ActiveCampaign: %s \n", 'es_wc_activecampaign' ), $retval->result_message ) .wc_print_r($request, true);
+					$error_msg = sprintf( __( "Unable to add contact to list from ActiveCampaign: %s \n", 'es_wc_activecampaign' ), $retval->result_message ) .$this->redact_url($request);
 					$this->log_this("error", $error_msg." retval: ". wc_print_r($retval, true));
 
 					wp_mail( get_option('admin_email'), __( 'Subscribe contact failed (ActiveCampaign)', 'es_wc_activecampaign' ), ' ' . $error_msg );
@@ -962,7 +962,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 			} else {
 				$error_msg_object = $this->http_error_response($response);
 				// Email admin
-				$error_msg = sprintf( __( 'Unable to create/update contact in ActiveCampaign: %s', 'es_wc_activecampaign' ), $error_msg_object->get_error_message() ).wc_print_r($request, true) ;
+				$error_msg = sprintf( __( 'Unable to create/update contact in ActiveCampaign: %s', 'es_wc_activecampaign' ), $error_msg_object->get_error_message() ).$this->redact_url($request) ;
 				$this->log_this("error", $error_msg);
 				$this->error_msg = $error_msg;
 				set_transient("es_wc_activecampaign_errors", $error_msg, 45);
@@ -979,7 +979,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 		echo '<table><tbody><tr><td>';
 		echo '<div class="column-2">';
 		echo '<h3>';
-		_e( 'Connect WooCommerce to ActiveCampaign by EqualServing', 'es_wc_activecampaign' );
+		_e( 'Connect WooCommerce to ActiveCampaign by Tadrik', 'es_wc_activecampaign' );
 		echo '</h3>';
 		$this->checks();
 
@@ -996,13 +996,8 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 		echo '</div>';
 		echo '</td><td width="130" style="vertical-align:top;text-align:center;border-left: 1px solid #cdd0d4;border-bottom: 1px solid #cdd0d4;">';
 		echo '<span style="display:block;vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px 5px 20px 5px;margin:20px 0;background-color:#3576ba;"><h3 style="color:#fff;">Having problems?</h3><ul><li>
-		<a target="_blank" href="https://www.equalserving.com/how-to-configure-our-woocommerce-activecampaign-plugin/" style="color:#fff;">Configuration instructions.</a></li><li>
-		<a target="_blank" href="https://equalserving.com/support" style="color:#fff;">Check our Knowledge Base for solutions.</a></li></ul></span>';
-		echo '<span style="vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px; margin:10px 0;"><a target="_blank" href="https://shareasale.com/r.cfm?b=2176762&amp;u=651899&amp;m=41388&amp;urllink=&amp;afftrack="><img src="https://static.shareasale.com/image/41388/WPE-Product-Ecomm-Banner-AffiliateAds_01.png" border="0" /></a></span>';
-		echo '<span style="vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px; margin:10px 0;"><a target="_blank" href="https://shareasale.com/r.cfm?b=1081125&amp;u=651899&amp;m=74778&amp;urllink=&amp;afftrack="><img src="https://static.shareasale.com/image/74778/300x2501.jpg" border="0" alt="WP Rocket - WordPress Caching Plugin" /></a></span>';
-		echo '<span style="display:block;vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px;;margin:10px 0"><a href="https://www.siteground.com/go/i1yy4q30p0" target="_blank"><img border="0" src="https://uapi.siteground.com/img/affiliate/en/USD/general_EN_USD_woocommerce-medium-rectangle-violet.jpg" alt="SiteGround Web Hosting"></a></span>';
-//		echo '<span style="display:block;vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px;;margin:10px 0"><a href="https://be.elementor.com/visit/?bta=5797&nci=5383" target="_blank"><img src="https://equalserving.s3.amazonaws.com/wp-content/uploads/2022/04/05204901/elementor-Intuitive-pink-360x300-1.jpg" alt="Elementor Page Builder" width="300" border="0"></a></span>';
-		echo '<p style="text-align:left;padding:10px;"><small><b>Disclaimer:</b> At no additional cost to you, EqualServing may earn a small commission if you click-through and make a purchase of the above product or service. We only feature products that we believe in and use. Your support means the world to us and allows us to continue supporting this plugin. Thank you!</small></p>';
+		<a target="_blank" href="https://wordpress.org/plugins/es-woocommerce-activecampaign/#installation" style="color:#fff;">Configuration instructions.</a></li><li>
+		<a target="_blank" href="https://wordpress.org/support/plugin/es-woocommerce-activecampaign/" style="color:#fff;">Ask for help in the support forum.</a></li></ul></span>';
 		echo '</td></tr></tbody></table>';
 
 	}
@@ -1060,6 +1055,14 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
     	echo '<p><strong>'.__('ActiveCampaign Subscribe Opt In').':</strong> <br/>' . get_post_meta( $order->get_id(), 'es_wc_activecampaign_opt_in', true ) . '</p>';
 	}
 
+	function redact_url($url) {
+		$url = (string) $url;
+		if ($this->activecampaign_key) {
+			$url = str_replace(array($this->activecampaign_key, rawurlencode($this->activecampaign_key), urlencode($this->activecampaign_key)), '[redacted]', $url);
+		}
+		return preg_replace('/([?&]api_key=)[^&#\s]*/i', '$1[redacted]', $url);
+	}
+
 	function log_this($type, $msg) {
 		$logger = wc_get_logger();
  		$logger_context = array( 'source' => $this->id );
@@ -1073,7 +1076,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 		if ($code === 200) {
 			$body_object = json_decode($response["body"]);
 			if (isset($body_object->response_code) && $body_object->response_code === 0) {
-				$this->log_this("error", "URL: ".$response["url"]." Result_code: ".$body_object->result_code." Result_message: ".$body_object->result_message);
+				$this->log_this("error", "URL: ".$this->redact_url(isset($response["url"]) ? $response["url"] : "")." Result_code: ".$body_object->result_code." Result_message: ".$body_object->result_message);
 				$retval = FALSE;
 			}
 

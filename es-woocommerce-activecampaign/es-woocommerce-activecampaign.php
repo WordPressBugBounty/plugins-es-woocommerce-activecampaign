@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: Connect WooCommerce to ActiveCampaign by EqualServing
-Plugin URI: https://www.equalserving.com/wordpress-plugins-equalserving/woocommerce-with-activecampaign/
+Plugin Name: Connect WooCommerce to ActiveCampaign by Tadrik
+Plugin URI: https://wordpress.org/plugins/es-woocommerce-activecampaign/
 Description: Integrates Woocommerce with ActiveCampaign by adding customers to ActiveCampaign at time of purchase.
-Version: 2.1.11
-Author: EqualServing.com
-Author URI: http://www.equalserving.com/
+Version: 2.1.12
+Author: Tadrik
+Author URI: https://tadrik.com
 Tested up to: 6.8.2
 WC requires at least: 3.6
 WC tested up to: 10.1.2
