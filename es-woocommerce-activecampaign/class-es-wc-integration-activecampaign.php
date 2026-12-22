@@ -313,9 +313,9 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 			$order_opt_in = "no";
 			if ( ( isset($_POST['es_wc_activecampaign_opt_in']) && $_POST['es_wc_activecampaign_opt_in']) ) {
 				$order_opt_in = "yes";
-			} else if ($order->get_meta('es_wc_activecampaign_opt_in') !== "") {
+			} else if ($this->get_order_opt_in($order) !== "") {
 				// If the subscribe event is on Order Processing or Order Completed the variable "es_wc_activecampaign_opt_in" will not be in the POST. It must be retrieved from the order meta data.
-				$order_opt_in = $order->get_meta('es_wc_activecampaign_opt_in');
+				$order_opt_in = $this->get_order_opt_in($order);
 			}
 			if ($this->logdata == 'yes') {
 				$this->log_this("debug", "order_status_changed isset(opt_in): ". isset($_POST['es_wc_activecampaign_opt_in'])." es_wc_activecampaign_opt_in: ".wc_print_r($order_opt_in, TRUE)." order_opt_in: ".$order_opt_in." _POST: ".wc_print_r($_POST, TRUE)." items: ".wc_print_r($item_details, TRUE));
@@ -862,6 +862,12 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 									$idwvar = $item['product_id'];
 								}
 
+								if ( ! $product_details ) {
+									// The product was deleted after the order was placed: skip its tags, keep the others.
+									$this->log_this("error", __FUNCTION__. " line: " .__LINE__. " product not found for order item ". $idwvar);
+									continue;
+								}
+
 								$tag_formats = explode(",", $this->purchased_product_tag_add);
 								if (!empty($tag_formats) ) {
 
@@ -952,8 +958,8 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 				} else {
 					$error_msg_object = $this->http_error_response($response);
 					// Email admin
-					$error_msg = sprintf( __( "Unable to add contact to list from ActiveCampaign: %s \n", 'es_wc_activecampaign' ), $retval->result_message ) .$this->redact_url($request);
-					$this->log_this("error", $error_msg." retval: ". wc_print_r($retval, true));
+					$error_msg = sprintf( __( "Unable to add contact to list from ActiveCampaign: %s \n", 'es_wc_activecampaign' ), $error_msg_object->get_error_message() ) .$this->redact_url($request);
+					$this->log_this("error", $error_msg);
 
 					wp_mail( get_option('admin_email'), __( 'Subscribe contact failed (ActiveCampaign)', 'es_wc_activecampaign' ), ' ' . $error_msg );
 
@@ -998,6 +1004,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 		echo '<span style="display:block;vertical-align:top;text-align:center;border-bottom:rgb(204, 204, 204) 1px solid;padding:10px 5px 20px 5px;margin:20px 0;background-color:#3576ba;"><h3 style="color:#fff;">Having problems?</h3><ul><li>
 		<a target="_blank" href="https://wordpress.org/plugins/es-woocommerce-activecampaign/#installation" style="color:#fff;">Configuration instructions.</a></li><li>
 		<a target="_blank" href="https://wordpress.org/support/plugin/es-woocommerce-activecampaign/" style="color:#fff;">Ask for help in the support forum.</a></li></ul></span>';
+		echo '<p style="padding:0 10px;">' . esc_html__( 'We make this plugin and also check WooCommerce stores for problems, free.', 'es_wc_activecampaign' ) . ' <a target="_blank" rel="noopener" href="https://tadrik.com/check/">' . esc_html__( 'Ask for a free store check', 'es_wc_activecampaign' ) . '</a></p>';
 		echo '</td></tr></tbody></table>';
 
 	}
@@ -1040,7 +1047,28 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 
 	function maybe_save_checkout_fields( $order_id ) {
 		$opt_in = isset( $_POST['es_wc_activecampaign_opt_in'] ) ? 'yes' : 'no';
-		update_post_meta( $order_id, 'es_wc_activecampaign_opt_in', $opt_in );
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			$order->update_meta_data( 'es_wc_activecampaign_opt_in', $opt_in );
+			$order->save();
+		}
+	}
+
+	/**
+	 * The opt-in choice saved with the order: 'yes', 'no', or '' when none was saved.
+	 * Version 2.1.12 and older saved it as post meta, which WooCommerce does not read when it keeps orders in its own tables.
+	 *
+	 * @access public
+	 * @param WC_Order $order
+	 * @return string
+	 */
+
+	function get_order_opt_in( $order ) {
+		$opt_in = $order->get_meta( 'es_wc_activecampaign_opt_in' );
+		if ( '' === $opt_in ) {
+			$opt_in = get_post_meta( $order->get_id(), 'es_wc_activecampaign_opt_in', true );
+		}
+		return (string) $opt_in;
 	}
 
 	/**
@@ -1052,7 +1080,7 @@ class ES_WC_Integration_ActiveCampaign extends \WC_Integration {
 	 */
 
 	function checkout_field_display_admin_order_meta($order){
-    	echo '<p><strong>'.__('ActiveCampaign Subscribe Opt In').':</strong> <br/>' . get_post_meta( $order->get_id(), 'es_wc_activecampaign_opt_in', true ) . '</p>';
+    	echo '<p><strong>'.__('ActiveCampaign Subscribe Opt In').':</strong> <br/>' . esc_html( $this->get_order_opt_in( $order ) ) . '</p>';
 	}
 
 	function redact_url($url) {

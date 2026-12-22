@@ -5,10 +5,10 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: woocommerce, activecampaign
 Requires at least: 4.4
 Requires PHP: 5.3
-Tested up to: 6.8.2
-Stable tag: 2.1.12
+Tested up to: 7.2
+Stable tag: 2.1.13
 WC requires at least: 3.6
-WC tested up to: 10.1.2
+WC tested up to: 11.4.1
 
 Easily add ActiveCampaign integration to WooCommerce.
 
@@ -68,6 +68,14 @@ will display on the WooCommerce Checkout page.
 Support is provided through the [plugin support forum](https://wordpress.org/support/plugin/es-woocommerce-activecampaign/). The Tadrik team looks at new topics there.
 
 == Changelog ==
+
+= 2.1.13 =
+
+* Fix: with WooCommerce's newer order storage (HPOS), shoppers who ticked the opt-in box were not added when the plugin was set to add them at a later order status, for example Completed.
+* Fix: an order that contains a deleted product no longer stops with an error when its status changes; the contact is still tagged for the other products.
+* Fix: when ActiveCampaign refuses to add a contact to a list, the admin email now shows the reason.
+* Settings page: one line with a link to Tadrik's free store check.
+* Tested with WordPress 7.2 and WooCommerce 11.4.1, classic and block checkout. The opt-in box is shown on the classic checkout only.
 
 = 2.1.12 =
 

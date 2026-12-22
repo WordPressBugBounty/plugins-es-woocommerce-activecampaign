@@ -3,12 +3,12 @@
 Plugin Name: Connect WooCommerce to ActiveCampaign by Tadrik
 Plugin URI: https://wordpress.org/plugins/es-woocommerce-activecampaign/
 Description: Integrates Woocommerce with ActiveCampaign by adding customers to ActiveCampaign at time of purchase.
-Version: 2.1.12
+Version: 2.1.13
 Author: Tadrik
 Author URI: https://tadrik.com
-Tested up to: 6.8.2
+Tested up to: 7.2
 WC requires at least: 3.6
-WC tested up to: 10.1.2
+WC tested up to: 11.4.1
 */
 
 add_action( 'plugins_loaded', 'es_woocommerce_activecampaign_init', 0 );
